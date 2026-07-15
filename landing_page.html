@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nimbus — Cloud Storage for Creators</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --navy: #0b1b33;
+    --navy-light: #14284a;
+    --amber: #f5a623;
+    --amber-light: #ffd580;
+    --text-light: #f4f6fa;
+    --text-muted: #b8c2d6;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--text-light);
+    color: var(--navy);
+    line-height: 1.6;
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* HEADER */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-light);
+    letter-spacing: 1px;
+  }
+
+  .logo span { color: var(--amber); }
+
+  nav ul {
+    display: flex;
+    gap: 36px;
+  }
+
+  nav a {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.25s ease;
+  }
+
+  nav a:hover { color: var(--amber); }
+
+  .nav-btn {
+    background: var(--amber);
+    color: var(--navy);
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(245, 166, 35, 0.4);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--text-light);
+    padding: 100px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(245,166,35,0.15) 0%, transparent 70%);
+    top: -150px;
+    right: -100px;
+  }
+
+  .hero-text { max-width: 560px; z-index: 2; }
+
+  .hero-text .tag {
+    display: inline-block;
+    background: rgba(245, 166, 35, 0.15);
+    color: var(--amber);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  .hero-text h1 span { color: var(--amber); }
+
+  .hero-text p {
+    color: var(--text-muted);
+    font-size: 17px;
+    margin-bottom: 32px;
+  }
+
+  .hero-btns { display: flex; gap: 16px; }
+
+  .btn-primary {
+    background: var(--amber);
+    color: var(--navy);
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(245, 166, 35, 0.4);
+  }
+
+  .btn-secondary {
+    border: 1.5px solid var(--text-muted);
+    color: var(--text-light);
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+  }
+
+  .hero-visual {
+    width: 400px;
+    height: 320px;
+    background: var(--navy-light);
+    border-radius: 20px;
+    border: 1px solid rgba(245, 166, 35, 0.2);
+    z-index: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .hero-visual .card {
+    width: 260px;
+    height: 160px;
+    background: linear-gradient(135deg, var(--amber) 0%, var(--amber-light) 100%);
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    position: absolute;
+    transform: rotate(-8deg);
+  }
+
+  .hero-visual .card.back {
+    transform: rotate(6deg) translate(20px, 20px);
+    background: var(--navy);
+    border: 1px solid rgba(245,166,35,0.4);
+  }
+
+  /* STATS BAR */
+  .stats {
+    display: flex;
+    justify-content: space-around;
+    background: var(--text-light);
+    padding: 50px 60px;
+    border-bottom: 1px solid #e4e8f0;
+  }
+
+  .stat { text-align: center; }
+
+  .stat h3 {
+    font-size: 32px;
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  .stat span {
+    color: var(--amber);
+  }
+
+  .stat p {
+    color: #6b7488;
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  /* FEATURES */
+  .features {
+    padding: 90px 60px;
+    text-align: center;
+  }
+
+  .section-label {
+    color: var(--amber);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .features h2 {
+    font-size: 34px;
+    margin: 14px 0 50px;
+    color: var(--navy);
+  }
+
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .feature-card {
+    background: var(--text-light);
+    border: 1px solid #e4e8f0;
+    border-radius: 16px;
+    padding: 36px 28px;
+    text-align: left;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 30px rgba(11, 27, 51, 0.12);
+    border-color: var(--amber);
+  }
+
+  .feature-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--navy);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--amber);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .feature-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: var(--navy);
+  }
+
+  .feature-card p {
+    color: #6b7488;
+    font-size: 14.5px;
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--navy);
+    color: var(--text-light);
+    text-align: center;
+    padding: 80px 60px;
+    margin: 0 60px 90px;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta::after {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(245,166,35,0.12) 0%, transparent 70%);
+    bottom: -200px;
+    left: -100px;
+  }
+
+  .cta h2 {
+    font-size: 30px;
+    margin-bottom: 14px;
+    z-index: 2;
+    position: relative;
+  }
+
+  .cta p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    z-index: 2;
+    position: relative;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-light);
+    color: var(--text-muted);
+    padding: 50px 60px 24px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-grid h4 {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .footer-grid ul li {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .footer-grid ul li a:hover { color: var(--amber); }
+
+  .footer-brand p {
+    font-size: 14px;
+    margin-top: 12px;
+    max-width: 280px;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    font-size: 13px;
+    padding-top: 22px;
+    color: #7c88a3;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    header, .hero, .features, footer { padding-left: 24px; padding-right: 24px; }
+    .cta { margin: 0 24px 60px; }
+    .hero { flex-direction: column; text-align: center; padding-top: 60px; }
+    .hero-text { max-width: 100%; }
+    .hero-btns { justify-content: center; }
+    .hero-visual { width: 100%; max-width: 340px; }
+    nav ul { display: none; }
+    .stats { flex-wrap: wrap; gap: 24px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Nimbus<span>.</span></div>
+    <nav>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="nav-btn">Get Started</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <span class="tag">NOW IN PUBLIC BETA</span>
+      <h1>Store, sync, and share your work <span>without limits.</span></h1>
+      <p>Nimbus gives creators and small teams a fast, reliable cloud workspace — no clutter, no confusing tiers, just storage that works.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">Start Free Trial</a>
+        <a href="#" class="btn-secondary">Watch Demo</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card back"></div>
+      <div class="card"></div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><h3>12<span>K+</span></h3><p>Active Users</p></div>
+    <div class="stat"><h3>99.9<span>%</span></h3><p>Uptime</p></div>
+    <div class="stat"><h3>4.9<span>/5</span></h3><p>Average Rating</p></div>
+    <div class="stat"><h3>150<span>+</span></h3><p>Countries Served</p></div>
+  </section>
+
+  <section class="features">
+    <span class="section-label">Why Nimbus</span>
+    <h2>Everything you need, nothing you don't</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant Sync</h3>
+        <p>Changes reflect across every device in real time, so your work is always current wherever you open it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>End-to-End Security</h3>
+        <p>Your files are encrypted at rest and in transit, with full control over who gets access.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Effortless Sharing</h3>
+        <p>Send a link, set permissions, and collaborate — no accounts or downloads required for viewers.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Ready to simplify your storage?</h2>
+    <p>Join thousands of creators already working with Nimbus.</p>
+    <a href="#" class="btn-primary">Create Free Account</a>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>Nimbus<span style="color:var(--amber)">.</span></h4>
+        <p>Cloud storage built for creators, freelancers, and small teams who need speed without the clutter.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Integrations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Nimbus. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
